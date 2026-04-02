@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { LocaleContext, Locale, translations } from "@/lib/i18n";
+import { LocaleContext, Locale, TranslationKeys, translations } from "@/lib/i18n";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>("en");
@@ -13,7 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     () => ({
       locale,
       setLocale,
-      t: translations[locale],
+      t: translations[locale] as TranslationKeys,
     }),
     [locale]
   );

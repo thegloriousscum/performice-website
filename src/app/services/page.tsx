@@ -17,8 +17,9 @@ export default function ServicesPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, i) => {
-              const name = t.services[service.key] as string;
-              const desc = t.services[`${service.key}Desc` as keyof typeof t.services] as string;
+              const svc = t.services as Record<string, string>;
+              const name = svc[service.key];
+              const desc = svc[`${service.key}Desc`];
               return (
                 <GlassCard key={service.key} delay={i * 0.08} className="p-8 group">
                   <div className="flex items-start justify-between mb-4">

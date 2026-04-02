@@ -269,9 +269,13 @@ export const translations = {
       tagline: "\u0647\u0646\u062F\u0633\u0629 \u0627\u0644\u062A\u0645\u064A\u0632 \u0627\u0644\u0631\u0642\u0645\u064A.",
     },
   },
-} as const;
+};
 
-export type TranslationKeys = typeof translations.en;
+type DeepStringify<T> = {
+  [K in keyof T]: T[K] extends object ? DeepStringify<T[K]> : string;
+};
+
+export type TranslationKeys = DeepStringify<typeof translations.en>;
 
 export const LocaleContext = createContext<{
   locale: Locale;
@@ -280,7 +284,7 @@ export const LocaleContext = createContext<{
 }>({
   locale: "en",
   setLocale: () => {},
-  t: translations.en,
+  t: translations.en as TranslationKeys,
 });
 
 export const useLocale = () => useContext(LocaleContext);

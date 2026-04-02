@@ -127,8 +127,9 @@ function ServicesOverview() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.slice(0, 6).map((service, i) => {
-            const name = t.services[service.key] as string;
-            const desc = t.services[`${service.key}Desc` as keyof typeof t.services] as string;
+            const svc = t.services as Record<string, string>;
+            const name = svc[service.key];
+            const desc = svc[`${service.key}Desc`];
             return (
               <GlassCard key={service.key} delay={i * 0.1} className="p-8">
                 <span className="text-4xl mb-4 block">{service.icon}</span>
