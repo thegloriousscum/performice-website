@@ -42,7 +42,7 @@ function Hero() {
             className="h-0.5 bg-gradient-to-r from-primary to-accent mb-8"
           />
 
-          <h1 className="font-syne font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-[0.95] tracking-tight">
+          <h1 className="font-syne font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight">
             <motion.span
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
